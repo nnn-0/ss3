@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Companies - Admin</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .verified { color: #10b981; }
+        .unverified { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Manage Companies</h1>
+        <div>
+            <a href="/admin">Dashboard</a> |
+            <a href="/admin/students">Students</a> |
+            <a href="/admin/internships">Internships</a>
+        </div>
+    </div>
+
+    {% if companies %}
+    <table>
+        <thead>
+            <tr>
+                <th>Company Name</th>
+                <th>Email</th>
+                <th>Industry</th>
+                <th>Size</th>
+                <th>Website</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+            <tr>
+                <td>{{ company.company_name }}</td>
+                <td>{{ company.email }}</td>
+                <td>{{ company.industry }}</td>
+                <td>{{ company.company_size }}</td>
+                <td>{% if company.website %}<a href="{{ company.website }}" target="_blank">Visit</a>{% endif %}</td>
+                <td class="{% if company.is_verified %}verified{% else %}unverified{% endif %}">
+                    {{ 'Verified' if company.is_verified else 'Unverified' }}
+                </td>
+                <td>{{ company.created_at.strftime('%Y-%m-%d') }}</td>
+                <td><a href="/admin/companies/{{ company.id }}">View Details</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No companies registered yet.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ profile.user.full_name }} - Profile</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 8px; }
+        .section { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .section h2 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+        .item { margin-bottom: 15px; padding: 10px; background: #f9f9f9; border-radius: 4px; }
+        .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-badge { background: #2563eb; color: white; padding: 5px 15px; border-radius: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ profile.user.full_name }}</h1>
+        <p>{{ profile.user.email }} | {{ profile.location }}</p>
+        <p>{{ profile.user.college }}</p>
+    </div>
+
+    <div class="section">
+        <h2>About</h2>
+        <p>{{ profile.bio }}</p>
+        <p><strong>Phone:</strong> {{ profile.phone }}</p>
+    </div>
+
+    {% if profile.education %}
+    <div class="section">
+        <h2>Education</h2>
+        {% for edu in profile.education %}
+        <div class="item">
+            <h3>{{ edu.degree }} - {{ edu.field_of_study }}</h3>
+            <p><strong>{{ edu.institution }}</strong></p>
+            <p>{{ edu.start_date.year if edu.start_date }} - {{ edu.end_date.year if edu.end_date else 'Present' }}</p>
+            <p>Grade: {{ edu.grade }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if profile.work_experience %}
+    <div class="section">
+        <h2>Work Experience</h2>
+        {% for exp in profile.work_experience %}
+        <div class="item">
+            <h3>{{ exp.position }} at {{ exp.company }}</h3>
+            <p>{{ exp.start_date.year if exp.start_date }} - {{ exp.end_date.year if exp.end_date else 'Present' }}</p>
+            <p>{{ exp.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if profile.skills %}
+    <div class="section">
+        <h2>Skills</h2>
+        <div class="skills">
+            {% for skill in profile.skills %}
+            <span class="skill-badge">{{ skill.name }} ({{ skill.proficiency_level }})</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if profile.certifications %}
+    <div class="section">
+        <h2>Certifications</h2>
+        {% for cert in profile.certifications %}
+        <div class="item">
+            <h3>{{ cert.name }}</h3>
+            <p><strong>{{ cert.issuing_organization }}</strong></p>
+            <p>Issued: {{ cert.issue_date.year if cert.issue_date }}</p>
+            {% if cert.credential_url %}<p><a href="{{ cert.credential_url }}" target="_blank">View Credential</a></p>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>

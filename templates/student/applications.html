@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications - StudentSmart</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; }
+        .status-pending { color: #f59e0b; }
+        .status-reviewed { color: #3b82f6; }
+        .status-shortlisted { color: #10b981; }
+        .status-rejected { color: #ef4444; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>My Applications</h1>
+        <div>
+            <a href="/student/dashboard">Dashboard</a> |
+            <a href="/student/internships">Browse Internships</a>
+        </div>
+    </div>
+
+    {% if applications %}
+    <table>
+        <thead>
+            <tr>
+                <th>Position</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Applied On</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.internship.title }}</td>
+                <td>{{ app.internship.company.company_name if app.internship.company else 'Admin Posted' }}</td>
+                <td>{{ app.internship.location }}</td>
+                <td class="status-{{ app.status }}">{{ app.status.upper() }}</td>
+                <td>{{ app.applied_at.strftime('%Y-%m-%d') }}</td>
+                <td><a href="/student/internships/{{ app.internship_id }}">View Details</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>You haven't applied to any internships yet. <a href="/student/internships">Start browsing!</a></p>
+    {% endif %}
+</body>
+</html>
